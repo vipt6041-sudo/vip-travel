@@ -1,0 +1,1756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>VIP Travel | نقل طلاب الجامعات</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+    --red:#ed3b2d;
+    --red-light:#ff6256;
+    --dark:#151d24;
+    --dark2:#222e38;
+    --white:#fff;
+    --bg:#f5f7f9;
+    --muted:#69747e;
+    --line:#e6eaee;
+    --green:#20c96b;
+}
+
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"Cairo",Arial,sans-serif;
+    background:var(--bg);
+    color:var(--dark);
+    padding-bottom:70px;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+.container{
+    width:min(1120px,calc(100% - 24px));
+    margin:auto;
+}
+
+
+/* ================= HEADER ================= */
+
+header{
+    height:72px;
+    background:white;
+    position:sticky;
+    top:0;
+    z-index:100;
+    border-bottom:1px solid var(--line);
+}
+
+.header-content{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.university-logo{
+    width:50px;
+    height:50px;
+    padding:4px;
+    border:1px solid var(--line);
+    border-radius:14px;
+    background:white;
+}
+
+.university-logo img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+}
+
+.company-logo{
+    width:120px;
+    height:58px;
+    object-fit:contain;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+    background:var(--dark);
+    color:white;
+    border-radius:0 0 34px 34px;
+    overflow:hidden;
+    position:relative;
+}
+
+.hero:after{
+    content:"";
+    position:absolute;
+    width:250px;
+    height:250px;
+    border-radius:50%;
+    background:#ed3b2d22;
+    left:-90px;
+    top:-80px;
+}
+
+.hero-content{
+    padding:35px 0 30px;
+    text-align:center;
+    position:relative;
+    z-index:2;
+}
+
+.hero-logo{
+    width:145px;
+    height:90px;
+    object-fit:contain;
+    margin:auto;
+}
+
+.badge{
+    display:inline-block;
+    color:#ff756a;
+    background:#ed3b2d18;
+    border:1px solid #ed3b2d55;
+    border-radius:30px;
+    padding:4px 12px;
+    font-size:10px;
+    font-weight:800;
+    margin:8px;
+}
+
+.hero h1{
+    font-size:clamp(31px,9vw,54px);
+    line-height:1.3;
+    margin:8px;
+}
+
+.hero h1 span{
+    color:var(--red-light);
+}
+
+.hero p{
+    color:#bac3ca;
+    font-size:13px;
+    max-width:650px;
+    margin:auto;
+}
+
+.hero-buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:8px;
+    max-width:520px;
+    margin:20px auto 14px;
+}
+
+.btn{
+    min-height:48px;
+    border-radius:14px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:800;
+    font-size:12px;
+    transition:.2s;
+}
+
+.btn:hover{
+    transform:translateY(-2px);
+}
+
+.red-btn{
+    background:var(--red);
+    color:white;
+}
+
+.green-btn{
+    background:var(--green);
+    color:white;
+}
+
+.trust{
+    display:flex;
+    justify-content:center;
+    gap:14px;
+    flex-wrap:wrap;
+    color:#cbd1d5;
+    font-size:10px;
+}
+
+
+/* ================= QUICK ================= */
+
+.quick{
+    margin-top:-2px;
+    position:relative;
+    z-index:5;
+}
+
+.quick-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+}
+
+.quick-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:13px 5px;
+    text-align:center;
+    box-shadow:0 10px 30px #151d2410;
+    font-size:11px;
+    font-weight:800;
+}
+
+.quick-card b{
+    display:block;
+    font-size:21px;
+}
+
+.quick-card small{
+    color:var(--muted);
+    font-size:9px;
+    font-weight:500;
+}
+
+
+/* ================= SECTIONS ================= */
+
+section{
+    padding:48px 0;
+}
+
+.section-title{
+    margin-bottom:20px;
+}
+
+.kicker{
+    color:var(--red);
+    font-size:10px;
+    font-weight:900;
+    letter-spacing:1.5px;
+}
+
+.section-title h2{
+    font-size:27px;
+    line-height:1.4;
+}
+
+.section-title p{
+    font-size:12px;
+    color:var(--muted);
+}
+
+
+/* ================= UNIVERSITIES ================= */
+
+.universities{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.university-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:20px;
+    padding:14px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.university-card img{
+    width:52px;
+    height:52px;
+    object-fit:contain;
+}
+
+.university-card strong{
+    font-size:13px;
+}
+
+.university-card small{
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+}
+
+.arrow{
+    margin-right:auto;
+    color:var(--red);
+    font-size:20px;
+}
+
+
+/* ================= ROUTES ================= */
+
+.routes{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+}
+
+.route{
+    background:var(--dark);
+    color:white;
+    border-radius:21px;
+    padding:19px;
+}
+
+.route.light{
+    background:white;
+    color:var(--dark);
+    border:1px solid var(--line);
+}
+
+.route h3{
+    font-size:15px;
+    margin-bottom:8px;
+}
+
+.route p{
+    font-size:11px;
+    color:#b6c0c7;
+    margin:3px;
+}
+
+.route.light p{
+    color:var(--muted);
+}
+
+.tag{
+    display:inline-block;
+    margin-top:9px;
+    background:#ed3b2d18;
+    color:var(--red);
+    border-radius:30px;
+    padding:2px 9px;
+    font-size:9px;
+    font-weight:800;
+}
+
+
+/* ================= PRICES ================= */
+
+.prices{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+}
+
+.price-group-title{
+    grid-column:1/-1;
+    font-size:18px;
+    font-weight:900;
+    margin:8px 0 -2px;
+    padding-right:4px;
+    color:var(--dark);
+}
+
+.price-group-title span{
+    color:var(--red);
+}
+
+.price-card{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:21px;
+    padding:20px 12px;
+    text-align:center;
+    position:relative;
+}
+
+.price-card.featured{
+    border:2px solid var(--red);
+    box-shadow:0 14px 32px #ed3b2d20;
+}
+
+.popular{
+    position:absolute;
+    top:-11px;
+    right:50%;
+    transform:translateX(50%);
+    background:var(--red);
+    color:white;
+    border-radius:30px;
+    padding:2px 9px;
+    font-size:8px;
+    font-weight:900;
+}
+
+.price-icon{
+    font-size:27px;
+}
+
+.price-card h3{
+    font-size:14px;
+}
+
+.price{
+    font-size:30px;
+    font-weight:900;
+}
+
+.price small{
+    font-size:9px;
+    color:var(--muted);
+}
+
+.price-card p{
+    font-size:9px;
+    color:var(--muted);
+    min-height:28px;
+}
+
+.price-card .btn{
+    margin-top:8px;
+    min-height:40px;
+}
+
+
+/* ================= FEATURES ================= */
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:10px;
+}
+
+.feature{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:15px 10px;
+}
+
+.feature-icon{
+    font-size:22px;
+}
+
+.feature h3{
+    font-size:12px;
+}
+
+.feature p{
+    font-size:9px;
+    color:var(--muted);
+}
+
+
+/* ================= BOOKING ================= */
+
+.booking{
+    background:linear-gradient(
+        135deg,
+        var(--dark),
+        var(--dark2)
+    );
+    color:white;
+    border-radius:27px;
+    padding:25px 18px;
+}
+
+.booking h2{
+    font-size:27px;
+}
+
+.booking-description{
+    color:#b9c2c9;
+    font-size:12px;
+}
+
+.steps{
+    display:grid;
+    gap:8px;
+    margin:15px 0;
+}
+
+.step{
+    font-size:11px;
+    color:#d5dade;
+    display:flex;
+    align-items:center;
+    gap:8px;
+}
+
+.step-number{
+    background:var(--red);
+    width:26px;
+    height:26px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+}
+
+.contact{
+    background:white;
+    color:var(--dark);
+    border-radius:20px;
+    padding:15px;
+}
+
+.contact small{
+    font-size:9px;
+    color:var(--muted);
+}
+
+.phone{
+    font-size:19px;
+    font-weight:900;
+    direction:ltr;
+    text-align:right;
+}
+
+.contact .btn{
+    margin-top:7px;
+}
+
+
+/* ================= ABOUT ================= */
+
+.about{
+    background:white;
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:20px;
+}
+
+.about h3{
+    font-size:19px;
+}
+
+.about p{
+    font-size:12px;
+    color:var(--muted);
+    margin-top:7px;
+}
+
+.creator{
+    margin-top:13px;
+    background:#fff2f0;
+    border-right:4px solid var(--red);
+    padding:9px;
+    font-size:10px;
+}
+
+.creator b{
+    color:var(--red);
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+    background:#10171d;
+    color:#aeb7bf;
+    text-align:center;
+    padding:30px 15px;
+}
+
+footer img{
+    width:125px;
+    height:65px;
+    object-fit:contain;
+    margin:auto;
+}
+
+footer p{
+    font-size:10px;
+}
+
+footer strong{
+    color:#ff6c60;
+}
+
+
+/* ================= MOBILE NAV ================= */
+
+.bottom-nav{
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    height:68px;
+    background:#fffffff7;
+    backdrop-filter:blur(15px);
+    border-top:1px solid var(--line);
+    z-index:200;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    padding:5px;
+}
+
+.bottom-nav a{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+    color:var(--muted);
+    font-weight:800;
+}
+
+.bottom-nav span{
+    font-size:19px;
+    line-height:1.1;
+}
+
+.bottom-nav .active{
+    color:var(--red);
+}
+
+.bottom-nav .whatsapp{
+    color:var(--green);
+}
+
+
+/* ================= DESKTOP ================= */
+
+@media(min-width:800px){
+
+    body{
+        padding-bottom:0;
+    }
+
+    .bottom-nav{
+        display:none;
+    }
+
+    header{
+        height:86px;
+    }
+
+    .company-logo{
+        width:155px;
+        height:70px;
+    }
+
+    .university-logo{
+        width:62px;
+        height:62px;
+    }
+
+    .hero{
+        border-radius:0 0 45px 45px;
+    }
+
+    .hero-content{
+        padding:65px 0 50px;
+    }
+
+    .quick{
+        margin-top:-35px;
+    }
+
+    section{
+        padding:75px 0;
+    }
+
+    .booking{
+        display:grid;
+        grid-template-columns:1fr 380px;
+        gap:45px;
+        align-items:center;
+        padding:35px;
+    }
+}
+
+
+/* ================= SMALL MOBILE ================= */
+
+@media(max-width:500px){
+
+    .universities,
+    .routes{
+        grid-template-columns:1fr;
+    }
+
+    .prices{
+        grid-template-columns:1fr;
+    }
+
+    .price-card.featured{
+        order:-1;
+    }
+
+    .features{
+        grid-template-columns:1fr 1fr;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+<div class="header-content container">
+
+
+<!-- جامعة أسيوط الأهلية -->
+
+<a
+class="university-logo"
+href="https://asnu.edu.eg/main/ar"
+target="_blank">
+
+<img
+src="https://tse4.mm.bing.net/th/id/OIP.vssMJ64flZdg8svSZtojqQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+alt="جامعة أسيوط الأهلية">
+
+</a>
+
+
+<!-- شعار VIP TRAVEL -->
+
+<a href="#home">
+
+<img
+class="company-logo"
+src="https://i.ibb.co/qLzdKWK5/company.jpg"
+alt="VIP Travel">
+
+</a>
+
+
+<!-- جامعة سفنكس -->
+
+<a
+class="university-logo"
+href="https://sphinx.edu.eg/ar/home/index"
+target="_blank">
+
+<img
+src="https://tse1.mm.bing.net/th/id/OIP.pWtu2_uu4Sb87KdQazMSuAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+alt="جامعة سفنكس">
+
+</a>
+
+
+</div>
+
+</header>
+
+
+
+<main id="home">
+
+
+<!-- ================= HERO ================= -->
+
+<div class="hero">
+
+<div class="hero-content container">
+
+
+<img
+class="hero-logo"
+src="https://i.ibb.co/qLzdKWK5/company.jpg"
+alt="VIP Travel">
+
+
+<div class="badge">
+VIP TRAVEL • STUDENT TRANSPORTATION
+</div>
+
+
+<h1>
+
+مشوارك للجامعة
+
+<br>
+
+<span>علينا</span>
+
+</h1>
+
+
+<p>
+
+نقل طلابي منظم ومريح لطلاب جامعة أسيوط الأهلية
+وجامعة سفنكس، باشتراكات مرنة وتواصل مباشر.
+
+</p>
+
+
+<div class="hero-buttons">
+
+
+<a
+class="btn red-btn"
+href="#prices">
+
+💳 احجز رحلتك
+
+</a>
+
+
+<a
+class="btn green-btn"
+href="https://wa.me/201000000000"
+target="_blank">
+
+💬 واتساب
+
+</a>
+
+
+</div>
+
+
+<div class="trust">
+
+<span>
+✓ <b>مواعيد منظمة</b>
+</span>
+
+<span>
+✓ <b>اشتراكات مرنة</b>
+</span>
+
+<span>
+✓ <b>دعم مباشر</b>
+</span>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<!-- ================= QUICK MENU ================= -->
+
+<div class="quick container">
+
+<div class="quick-grid">
+
+
+<a
+class="quick-card"
+href="#routes">
+
+<b>🚌</b>
+
+الخطوط
+
+<small>
+المواعيد والمحطات
+</small>
+
+</a>
+
+
+<a
+class="quick-card"
+href="#prices">
+
+<b>💰</b>
+
+الأسعار
+
+<small>
+يومي / أسبوعي / شهري
+</small>
+
+</a>
+
+
+<a
+class="quick-card"
+href="#booking">
+
+<b>📱</b>
+
+الحجز
+
+<small>
+الدفع والتأكيد
+</small>
+
+</a>
+
+
+</div>
+
+</div>
+
+
+
+<!-- ================= UNIVERSITIES ================= -->
+
+<section class="container">
+
+<div class="section-title">
+
+<div class="kicker">
+CHOOSE YOUR UNIVERSITY
+</div>
+
+<h2>
+اختر جامعتك
+</h2>
+
+<p>
+معلومات سريعة عن خطوط النقل.
+</p>
+
+</div>
+
+
+<div class="universities">
+
+
+<a
+class="university-card"
+href="#routes">
+
+
+<img
+src="https://tse4.mm.bing.net/th/id/OIP.vssMJ64flZdg8svSZtojqQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+alt="جامعة أسيوط الأهلية">
+
+
+<div>
+
+<strong>
+جامعة أسيوط الأهلية
+</strong>
+
+<small>
+خطوط ومواعيد النقل
+</small>
+
+</div>
+
+
+<span class="arrow">
+‹
+</span>
+
+
+</a>
+
+
+
+<a
+class="university-card"
+href="#routes">
+
+
+<img
+src="https://tse1.mm.bing.net/th/id/OIP.pWtu2_uu4Sb87KdQazMSuAHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+alt="جامعة سفنكس">
+
+
+<div>
+
+<strong>
+جامعة سفنكس
+</strong>
+
+<small>
+خطوط ومواعيد النقل
+</small>
+
+</div>
+
+
+<span class="arrow">
+‹
+</span>
+
+
+</a>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= ROUTES ================= -->
+
+<section
+class="container"
+id="routes">
+
+
+<div class="section-title">
+
+<div class="kicker">
+ROUTES & TIME
+</div>
+
+<h2>
+الخطوط والمواعيد
+</h2>
+
+<p>
+3 خطوط ومواعيد ثابتة للذهاب والعودة.
+</p>
+
+</div>
+
+
+<div class="routes">
+
+
+<div class="route">
+
+<h3>
+🚌 الخط الأول
+</h3>
+
+<p>
+📍 سيد — سيتي — أزهر
+</p>
+
+<p>
+🕗 الذهاب: 8:00 — 10:00 — 12:00
+</p>
+
+<p>
+🕐 العودة: 1:00 — 3:00 — 5:00
+</p>
+
+<span class="tag">
+3 مواعيد ذهاب + 3 مواعيد عودة
+</span>
+
+</div>
+
+
+
+<div class="route light">
+
+<h3>
+🚌 الخط الثاني
+</h3>
+
+<p>
+📍 نزلة — هلالي — جمهورية
+</p>
+
+<p>
+🕗 الذهاب: 8:00 — 10:00 — 12:00
+</p>
+
+<p>
+🕐 العودة: 1:00 — 3:00 — 5:00
+</p>
+
+<span class="tag">
+3 مواعيد ذهاب + 3 مواعيد عودة
+</span>
+
+</div>
+
+
+
+<div class="route">
+
+<h3>
+🚌 الخط الثالث
+</h3>
+
+<p>
+📍 شادر — معلمين — سادات
+</p>
+
+<p>
+🕗 الذهاب: 8:00 — 10:00 — 12:00
+</p>
+
+<p>
+🕐 العودة: 1:00 — 3:00 — 5:00
+</p>
+
+<span class="tag">
+3 مواعيد ذهاب + 3 مواعيد عودة
+</span>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= PRICES ================= -->
+
+<section
+class="container"
+id="prices">
+
+
+<div class="section-title">
+
+<div class="kicker">
+PLANS & PRICES
+</div>
+
+<h2>
+اختار اشتراكك
+</h2>
+
+<p>
+الأسعار حسب نوع الاشتراك وعدد الأيام.
+</p>
+
+</div>
+
+
+<div class="prices">
+
+
+<div class="price-card">
+
+<div class="price-icon">
+🎫
+</div>
+
+<h3>
+يومي
+</h3>
+
+<div class="price">
+قريباً
+<small>جنيه</small>
+</div>
+
+<p>
+رحلة يومية
+</p>
+
+<a
+class="btn red-btn"
+href="#booking">
+
+احجز
+
+</a>
+
+</div>
+
+
+<div class="price-group-title">
+📅 الاشتراك <span>الأسبوعي</span>
+</div>
+
+
+<div class="price-card">
+
+<div class="price-icon">
+3️⃣
+</div>
+
+<h3>
+3 أيام في الأسبوع
+</h3>
+
+<div class="price">
+قريباً
+<small>جنيه</small>
+</div>
+
+<p>
+اشتراك أسبوعي لمدة 3 أيام
+</p>
+
+<a
+class="btn red-btn"
+href="#booking">
+
+احجز
+
+</a>
+
+</div>
+
+
+
+<div class="price-card">
+
+<div class="price-icon">
+4️⃣
+</div>
+
+<h3>
+4 أيام في الأسبوع
+</h3>
+
+<div class="price">
+قريباً
+<small>جنيه</small>
+</div>
+
+<p>
+اشتراك أسبوعي لمدة 4 أيام
+</p>
+
+<a
+class="btn red-btn"
+href="#booking">
+
+احجز
+
+</a>
+
+</div>
+
+
+
+<div class="price-card featured">
+
+<div class="popular">
+الأكثر طلبًا
+</div>
+
+<div class="price-icon">
+5️⃣
+</div>
+
+<h3>
+5 أيام في الأسبوع
+</h3>
+
+<div class="price">
+قريباً
+<small>جنيه</small>
+</div>
+
+<p>
+اشتراك أسبوعي لمدة 5 أيام
+</p>
+
+<a
+class="btn red-btn"
+href="#booking">
+
+احجز
+
+</a>
+
+</div>
+
+
+<div class="price-group-title">
+🗓️ الاشتراك <span>الشهري</span>
+</div>
+
+
+<div class="price-card">
+
+<div class="price-icon">
+1️⃣2️⃣
+</div>
+
+<h3>
+12 يوم في الشهر
+</h3>
+
+<div class="price">
+قريباً
+<small>جنيه</small>
+</div>
+
+<p>
+اشتراك شهري لمدة 12 يوم
+</p>
+
+<a
+class="btn red-btn"
+href="#booking">
+
+احجز
+
+</a>
+
+</div>
+
+
+
+<div class="price-card">
+
+<div class="price-icon">
+1️⃣6️⃣
+</div>
+
+<h3>
+16 يوم في الشهر
+</h3>
+
+<div class="price">
+قريباً
+<small>جنيه</small>
+</div>
+
+<p>
+اشتراك شهري لمدة 16 يوم
+</p>
+
+<a
+class="btn red-btn"
+href="#booking">
+
+احجز
+
+</a>
+
+</div>
+
+
+
+<div class="price-card">
+
+<div class="price-icon">
+2️⃣0️⃣
+</div>
+
+<h3>
+20 يوم في الشهر
+</h3>
+
+<div class="price">
+قريباً
+<small>جنيه</small>
+</div>
+
+<p>
+اشتراك شهري لمدة 20 يوم
+</p>
+
+<a
+class="btn red-btn"
+href="#booking">
+
+احجز
+
+</a>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= FEATURES ================= -->
+
+<section class="container">
+
+
+<div class="section-title">
+
+<div class="kicker">
+WHY VIP TRAVEL
+</div>
+
+<h2>
+ليه VIP Travel؟
+</h2>
+
+</div>
+
+
+<div class="features">
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🚌
+</div>
+
+<h3>
+نقل طلابي
+</h3>
+
+<p>
+خدمة مخصصة للطلاب.
+</p>
+
+</div>
+
+
+
+<div class="feature">
+
+<div class="feature-icon">
+⏱️
+</div>
+
+<h3>
+مواعيد منظمة
+</h3>
+
+<p>
+رحلات بمواعيد واضحة.
+</p>
+
+</div>
+
+
+
+<div class="feature">
+
+<div class="feature-icon">
+💬
+</div>
+
+<h3>
+دعم مباشر
+</h3>
+
+<p>
+تواصل سريع عبر واتساب.
+</p>
+
+</div>
+
+
+
+<div class="feature">
+
+<div class="feature-icon">
+🎓
+</div>
+
+<h3>
+جامعتان
+</h3>
+
+<p>
+أسيوط الأهلية وسفنكس.
+</p>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= BOOKING ================= -->
+
+<section
+class="container"
+id="booking">
+
+
+<div class="booking">
+
+
+<div>
+
+<div
+class="kicker"
+style="color:#ff7167">
+
+BOOKING & PAYMENT
+
+</div>
+
+
+<h2>
+الحجز والدفع
+</h2>
+
+
+<p class="booking-description">
+
+اختار اشتراكك ثم تواصل معنا
+لإتمام الدفع وتأكيد الرحلة.
+
+</p>
+
+
+<div class="steps">
+
+
+<div class="step">
+
+<b class="step-number">
+1
+</b>
+
+اختر الاشتراك المناسب.
+
+</div>
+
+
+<div class="step">
+
+<b class="step-number">
+2
+</b>
+
+تواصل على واتساب الدفع.
+
+</div>
+
+
+<div class="step">
+
+<b class="step-number">
+3
+</b>
+
+أرسل بيانات الطالب وإثبات الدفع.
+
+</div>
+
+
+<div class="step">
+
+<b class="step-number">
+4
+</b>
+
+استلم تأكيد الحجز.
+
+</div>
+
+
+</div>
+
+</div>
+
+
+
+<div class="contact">
+
+
+<small>
+واتساب الدفع
+</small>
+
+
+<div class="phone">
+01020150887
+</div>
+
+
+<a
+class="btn green-btn"
+href="https://wa.me/201020150887"
+target="_blank">
+
+💬 تواصل لإتمام الدفع
+
+</a>
+
+
+<a
+class="btn"
+style="background:#151d24;color:#fff;margin-top:7px"
+href="https://chat.whatsapp.com/ELXirC6KPHOIUlRTAI3hDC"
+target="_blank">
+
+👥 جروب الشركة
+
+</a>
+
+
+<small
+style="display:block;text-align:center;margin-top:7px">
+
+.
+
+</small>
+
+
+</div>
+
+
+</div>
+
+</section>
+
+
+
+<!-- ================= ABOUT ================= -->
+
+<section class="container">
+
+
+<div class="section-title">
+
+<div class="kicker">
+ABOUT VIP TRAVEL
+</div>
+
+<h2>
+عن الشركة
+</h2>
+
+</div>
+
+
+<div class="about">
+
+
+<h3>
+نقل طلابي بشكل يليق بالـ VIP
+</h3>
+
+
+<p>
+
+VIP Travel تقدم خدمة نقل منظمة ومريحة
+لطلاب الجامعات، مع اهتمام بالمواعيد
+وسهولة الحجز والتواصل المباشر.
+
+</p>
+
+
+<div class="creator">
+
+تم إنشاء وتطوير الموقع بواسطة
+
+<b>
+المهندس / أحمد مرسي 
+</b>
+
+</div>
+
+
+</div>
+
+</section>
+
+
+</main>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+
+<img
+src="https://i.ibb.co/qLzdKWK5/company.jpg"
+alt="VIP Travel">
+
+
+<p>
+VIP Travel — Student Transportation
+</p>
+
+
+<p>
+
+تم إنشاء وتطوير الموقع بواسطة
+
+<strong>
+المهندس/ أحمد مرسي 
+</strong>
+
+</p>
+
+
+<p>
+© 2026 VIP Travel
+</p>
+
+
+</footer>
+
+
+
+<!-- ================= MOBILE NAV ================= -->
+
+<nav class="bottom-nav">
+
+
+<a
+class="active"
+href="#home">
+
+<span>⌂</span>
+
+الرئيسية
+
+</a>
+
+
+<a
+href="#prices">
+
+<span>💳</span>
+
+الأسعار
+
+</a>
+
+
+<a
+class="whatsapp"
+href="https://wa.me/201020150887"
+target="_blank">
+
+<span>●</span>
+
+واتساب
+
+</a>
+
+
+<a
+href="https://chat.whatsapp.com/ELXirC6KPHOIUlRTAI3hDC"
+target="_blank">
+
+<span>👥</span>
+
+الجروب
+
+</a>
+
+
+</nav>
+
+
+</body>
+</html>
